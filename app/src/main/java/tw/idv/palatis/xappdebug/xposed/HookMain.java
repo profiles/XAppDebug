@@ -217,10 +217,11 @@ public class HookMain implements IXposedHookLoadPackage {
 
     @SuppressLint("SdCardPath")
     private static boolean isDebuggable(final String packageName, int user) {
+        String[] arr = packageName.split(":");
         final String path = String.format(
                 Locale.getDefault(),
                 CONFIG_PATH_FORMAT,
-                user, packageName
+                user, arr[0]
         );
 
         final StrictMode.ThreadPolicy oldPolicy = StrictMode.allowThreadDiskReads();
